@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>One Pager — Automatización Paz y Salvo</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0f0f5;
+      color: #1a1a2e;
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 32px auto;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.10);
+    }
+
+    /* HEADER */
+    header {
+      background: #1a1a2e;
+      padding: 24px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header .brand { display: flex; align-items: center; gap: 14px; }
+    header .logo-icon {
+      width: 44px; height: 44px;
+      background: #3b82f6; /* Cambiado a azul para un tono más corporativo/operativo */
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+    }
+    header .brand-text .name {
+      font-size: 20px; font-weight: 800; color: #3b82f6; letter-spacing: 1px; text-transform: uppercase;
+    }
+    header .brand-text .sub {
+      font-size: 13px; color: #8888aa; margin-top: 2px;
+    }
+    header .meta { text-align: right; }
+    header .meta .status {
+      background: rgba(59, 130, 246, 0.15);
+      color: #3b82f6; font-size: 12px; font-weight: 600;
+      padding: 4px 12px; border-radius: 20px; display: inline-block; margin-bottom: 4px;
+    }
+    header .meta .date { font-size: 12px; color: #8888aa; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      padding: 40px 40px 32px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 30px; font-weight: 800; color: #fff; margin-bottom: 10px; line-height: 1.3;
+    }
+    .hero h1 span { color: #3b82f6; }
+    .hero p { font-size: 15px; color: #aaaacc; max-width: 650px; margin: 0 auto; }
+
+    /* BADGES */
+    .badges {
+      display: flex; justify-content: center; gap: 12px;
+      padding: 18px 40px; background: #16213e; flex-wrap: wrap;
+    }
+    .badge {
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #60a5fa;
+      font-size: 12px; font-weight: 600;
+      padding: 5px 14px; border-radius: 20px;
+    }
+
+    /* CONTENT */
+    .content { padding: 36px 40px; }
+
+    /* SECTION TITLE */
+    .section { margin-bottom: 28px; }
+    .section-title {
+      background: #1a1a2e;
+      color: #fff;
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 8px 16px; border-radius: 6px;
+      margin-bottom: 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .section-title span { color: #3b82f6; font-size: 16px; }
+
+    /* COLORED BOXES */
+    .box {
+      border-radius: 10px; padding: 16px 20px;
+    }
+    .box p { font-size: 14px; line-height: 1.7; color: #333; }
+    .box p strong { color: #1a1a2e; }
+    .box-objetivo { background: #eff6ff; border-left: 4px solid #3b82f6; }
+    .box-problema { background: #fff3f3; border-left: 4px solid #e05555; }
+    .box-solucion { background: #f0fdf4; border-left: 4px solid #10b981; }
+
+    /* TWO COLUMNS */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+    /* FLUJO / HERRAMIENTAS */
+    .flow {
+      display: flex; align-items: center;
+      gap: 8px; flex-wrap: wrap;
+    }
+    .flow-step {
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-align: center;
+      font-size: 11px; color: #1a1a2e; font-weight: 600;
+      min-width: 110px; flex: 1;
+    }
+    .flow-step .step-icon { font-size: 18px; display: block; margin-bottom: 5px; }
+    .flow-arrow { font-size: 18px; color: #3b82f6; font-weight: 800; }
+
+    /* BENEFITS */
+    .benefit {
+      display: flex; align-items: flex-start;
+      gap: 12px; padding: 10px 0;
+      border-bottom: 1px solid #f0f0f5;
+    }
+    .benefit:last-child { border-bottom: none; }
+    .benefit-icon {
+      background: #eff6ff; border-radius: 8px;
+      padding: 8px; font-size: 16px; flex-shrink: 0;
+    }
+    .benefit-text strong { display: block; font-size: 13px; color: #1a1a2e; margin-bottom: 2px; }
+    .benefit-text span { font-size: 12px; color: #666; line-height: 1.5; }
+
+    /* FOOTER */
+    footer {
+      background: #1a1a2e;
+      padding: 16px 40px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    footer p { font-size: 12px; color: #8888aa; }
+    footer .confidential {
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa; font-size: 11px; font-weight: 600;
+      padding: 4px 12px; border-radius: 12px;
+    }
+
+    /* IMPACTO EN TIEMPO */
+    .tiempo-grid {
+      display: flex; align-items: center; gap: 20px;
+    }
+    .tiempo-card {
+      flex: 1; border-radius: 10px; padding: 24px; text-align: center;
+    }
+    .tiempo-card.antes {
+      background: #fff3f3; border: 2px solid #ffb3b3;
+    }
+    .tiempo-card.despues {
+      background: #eff6ff; border: 2px solid #3b82f6;
+    }
+    .tiempo-label {
+      font-size: 12px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 1px; color: #888; margin-bottom: 10px;
+    }
+    .tiempo-num {
+      font-size: 32px; font-weight: 800; line-height: 1.2; margin-bottom: 6px;
+    }
+    .tiempo-card.antes .tiempo-num { color: #e05555; }
+    .tiempo-card.despues .tiempo-num { color: #2563eb; }
+    .tiempo-sub {
+      font-size: 12px; font-weight: 600; margin-bottom: 10px;
+    }
+    .tiempo-card.antes .tiempo-sub { color: #c44; }
+    .tiempo-card.despues .tiempo-sub { color: #1d4ed8; }
+    .tiempo-desc {
+      font-size: 12px; color: #666; line-height: 1.5;
+    }
+    .tiempo-flecha {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .flecha-icon {
+      font-size: 32px; color: #1a1a2e; font-weight: 800;
+    }
+    .ahorro-badge {
+      background: #1a1a2e; color: #60a5fa;
+      font-size: 12px; font-weight: 700;
+      padding: 5px 14px; border-radius: 20px; white-space: nowrap;
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page { box-shadow: none; margin: 0; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="brand">
+      <div class="logo-icon">⚡</div>
+      <div class="brand-text">
+        <div class="name">CLEARPASS CX</div>
+        <div class="sub">Responsable: Andrea Pemberty — One Pager</div>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="status">✅ Propuesta</div>
+      <div class="date">Área: CX (Customer Experience)</div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1>Flujo Automatizado de <span>Paz y Salvo</span></h1>
+    <p>Transformamos la validación de estados en una experiencia ágil y sin fricciones. Un ecosistema 100% automatizado que garantiza aprobaciones en tiempo real, elimina el error humano y libera al equipo de tareas manuales.</p>
+  </div>
+
+  <div class="badges">
+    <span class="badge">Google Drive / Forms</span>
+    <span class="badge">n8n (Automatización)</span>
+    <span class="badge">Lovable (Dashboard CX)</span>
+    <span class="badge">0% Manualidad</span>
+  </div>
+
+  <div class="content">
+
+    <!-- 1. OBJETIVO -->
+    <div class="section">
+      <div class="section-title"><span>🎯</span> Objetivo</div>
+      <div class="box box-objetivo">
+        <p>Transformar y <strong>eliminar por completo la manualidad</strong> del control de paz y salvos, mediante la implementación de un flujo automatizado que garantice que el registro, seguimiento y validación se realicen de manera centralizada, ágil y sin intervención humana constante.</p>
+      </div>
+    </div>
+
+    <div class="section two-col">
+      <!-- 2. NECESIDAD -->
+      <div>
+        <div class="section-title"><span>⚠️</span> Necesidad</div>
+        <div class="box box-problema">
+          <p>Actualmente, el control se gestiona de forma <strong>100% manual a través de un archivo en Google Drive</strong>. Esto genera ineficiencias operativas, un alto riesgo de errores humanos (borrado o alteración de datos) y lentitud en la respuesta a los comercializadores o accionables de retención.</p>
+        </div>
+      </div>
+      <!-- 3. SOLUCIÓN -->
+      <div>
+        <div class="section-title"><span>✅</span> Solución</div>
+        <div class="box box-solucion">
+          <p>Crear un <strong>flujo de trabajo automatizado (Workflow)</strong> donde las solicitudes ingresen por sistema, se validen reglas de negocio de manera automática y se actualice el estado de "Paz y Salvo" en tiempo real, notificando a los interesados sin necesidad de abrir el Drive.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. HERRAMIENTAS -->
+    <div class="section">
+      <div class="section-title"><span>🛠️</span> Herramientas y Flujo Operativo</div>
+      <div class="flow" style="margin-bottom: 20px;">
+        <div class="flow-step"><span class="step-icon">📝</span>Captura<br>Google Forms</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="step-icon">⚙️</span>Orquestación<br>n8n</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="step-icon">🗄️</span>Base de Datos<br>Google Drive</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="step-icon">💻</span>Visualización<br>Lovable</div>
+      </div>
+      <div class="two-col">
+        <div>
+          <div class="benefit">
+            <div class="benefit-icon">⚙️</div>
+            <div class="benefit-text">
+              <strong>Automatización con n8n</strong>
+              <span>Conecta el ingreso de datos con Drive y alimenta el dashboard visual, ejecutando validaciones de negocio en tiempo real.</span>
+            </div>
+          </div>
+        </div>
+        <div>
+           <div class="benefit">
+            <div class="benefit-icon">💻</div>
+            <div class="benefit-text">
+              <strong>Dashboard en Lovable</strong>
+              <span>Interfaz interactiva y amigable donde el equipo CX gestiona y visualiza los estados, protegiendo la base de datos original (Drive) de ediciones manuales.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. IMPACTO -->
+    <div class="section">
+      <div class="section-title"><span>⏱️</span> Impacto en Tiempo y Cifras</div>
+      <div class="tiempo-grid">
+        <div class="tiempo-card antes">
+          <div class="tiempo-label">Proceso Actual</div>
+          <div class="tiempo-num">100% Manual</div>
+          <div class="tiempo-sub">Horas invertidas en seguimiento</div>
+          <div class="tiempo-desc">Dependencia de una persona para revisar, cruzar datos, actualizar celdas en Drive y avisar a los implicados. Alta exposición a errores.</div>
+        </div>
+        <div class="tiempo-flecha">
+          <div class="flecha-icon">→</div>
+          <div class="ahorro-badge">Ahorro del 90% del tiempo</div>
+        </div>
+        <div class="tiempo-card despues">
+          <div class="tiempo-label">Proceso Automatizado</div>
+          <div class="tiempo-num">Cero Errores</div>
+          <div class="tiempo-sub">Resolución en Tiempo Real</div>
+          <div class="tiempo-desc">Eliminación de tareas repetitivas. El equipo recupera horas operativas para enfocarse en tareas de valor analítico o estratégico.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  
+  <footer>
+    <p>Documento Resumen · Proyecto: Automatización de Paz y Salvos</p>
+    <span class="confidential">USO INTERNO</span>
+  </footer>
+
+</div>
+</body>
+</html>
